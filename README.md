@@ -4,6 +4,6 @@ This is the only official GitHub repository for UraxOS updates for PlayStation 4
 
 ## Community
 
-**Discord:** Urax Community. The official invite link will be added here.
+**Discord:** [Join Urax Community](https://discord.gg/jPznMrrb2h).
 
 **Social media:** Official account links will be listed here once the accounts are ready.
