@@ -8,4 +8,4 @@ This is the only official GitHub repository for UraxOS updates for PlayStation 4
 
 **Contact:** [urax.contact@gmail.com](mailto:urax.contact@gmail.com).
 
-**Social media:** Official account links will be listed here once the accounts are ready.
+**Social media:** [TikTok](https://www.tiktok.com/@urax.team?_r=1&_t=ZS-9ByyO5sRahb) · [Instagram](https://www.instagram.com/uraxteam?evlk=MTcyampqcjl3bXJ0bQ==) · [YouTube](https://youtube.com/@uraxteam?si=y0S8ZPpM87MRT8C8).
