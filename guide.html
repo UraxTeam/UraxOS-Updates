@@ -33,6 +33,7 @@
   .shot { position: relative; border-radius: 12px; overflow: hidden; background: #050b18; border: 1px solid var(--line);
     aspect-ratio: 16 / 9; }
   .shot img, .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shot.tall { aspect-ratio: auto; min-height: 420px; }
   .shot .panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
     gap: 14px; padding: 6% 7%; }
   .ring { fill: none; stroke: #ffd34d; stroke-width: 6; animation: pulse 1.6s ease-in-out infinite; }
@@ -60,7 +61,8 @@
   .chapters button.on b { color: #8fb8ff; }
   .chapters button.done span::after { content: "  \2713"; color: #6fcf97; }
   @media (max-width: 720px) { .chapters { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
-    .chapters button { padding: 8px 6px; } .chapters button span { display: none; } }
+    .chapters button { padding: 8px 6px; text-align: center; } .chapters button span { display: none; }
+    .chapters button b { font-size: 0; } .chapters button b::after { content: attr(data-n); font-size: 15px; } }
   .dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
   .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
     background: rgba(255,255,255,.2); }
@@ -76,6 +78,10 @@
   .cmd button { position: absolute; right: 8px; top: 8px; padding: 6px 12px; border-radius: 6px; border: 0;
     background: rgba(255,255,255,.12); color: #fff; cursor: pointer; font-size: 13px; }
   .hint { font-size: 14px; color: var(--dim); }
+  .tabs { display: flex; gap: 8px; }
+  .tabs button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent;
+    color: var(--dim); font: inherit; font-weight: 600; cursor: pointer; }
+  .tabs button[aria-selected="true"] { border-color: var(--blue); background: rgba(47,124,246,.15); color: #fff; }
   @media (max-width: 480px) { .dots button { width: 9px; height: 9px; } .btn { padding: 12px 18px; } }
 </style>
 </head>
@@ -118,6 +124,7 @@
 </main>
 
 <script>
+const APK = 'https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/Urax-Sender.apk';
 const PKG = 'https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/Urax-App.pkg';
 // Drawings are in a 1280x720 frame over each screenshot.
 const ring = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`;
@@ -162,17 +169,33 @@ const steps = [
     draw: ring(440, 290, 420, 44) + arrow(1000, 250, 870, 300) + tag(1000, 200, 'Your PS4 IP'),
     text: `<p>Write down the number next to <b>IP Address</b> (it looks like <b>192.168.1.20</b>).
       You need it in the next step. It can change after a restart, so check it again next time.</p>` },
-  { panel: true, ch: 2, title: 'Send Urax App to the PS4 (on your PC)',
-    text: `<ol>
-      <li>The PC and the PS4 must be on the <b>same Wi-Fi or router</b>.</li>
-      <li>Type the PS4 IP here:</li></ol>
-      <div class="ipline"><input id="ip" inputmode="decimal" placeholder="192.168.1.20" aria-label="PS4 IP address">
-        <span class="hint" id="ipnote">The commands below update as you type.</span></div>
-      <ol start="3"><li>On Windows, press <b>Win + X</b> and open <b>Terminal</b> (or PowerShell). Paste each line and press Enter:</li></ol>
-      <div class="cmd"><span id="c1"></span><button data-copy="c1">Copy</button></div>
-      <div class="cmd" style="margin-top:8px"><span id="c2"></span><button data-copy="c2">Copy</button></div>
-      <p class="hint">The first line downloads Urax App to the PC. The second sends it to the PS4 with GoldHEN's FTP
-        (port 2121) into <b>/data/pkg</b>. Any FTP app works too: host = the PS4 IP, port 2121, folder /data/pkg.</p>` },
+  { panel: true, ch: 2, title: 'Send Urax App to the PS4',
+    text: `<div class="tabs" role="tablist">
+        <button role="tab" data-way="phone">Phone (Android)</button>
+        <button role="tab" data-way="pc">PC (Terminal)</button></div>
+      <div class="way" data-way="phone">
+        <ol>
+          <li>The phone and the PS4 must be on the <b>same Wi-Fi</b>.</li>
+          <li>On the phone, download <a href="${APK}"><b>Urax Sender</b> (.apk)</a> and open it. Android may ask you to
+            allow installing apps from your browser: allow it once.</li>
+          <li>Open <b>Urax Sender</b>. It finds the PS4 by itself, shows which Urax App versions are on it,
+            and picks the folder GoldHEN reads from.</li>
+          <li>Press <b>Send Urax App to the PS4</b> and wait for the green message.</li>
+        </ol>
+        <p class="hint">Not found? Make sure FTP Server is on (Chapter 1), or type the PS4 IP from Chapter 2.</p>
+      </div>
+      <div class="way" data-way="pc">
+        <ol>
+          <li>The PC and the PS4 must be on the <b>same Wi-Fi or router</b>.</li>
+          <li>Type the PS4 IP here:</li></ol>
+        <div class="ipline"><input id="ip" inputmode="decimal" placeholder="192.168.1.20" aria-label="PS4 IP address">
+          <span class="hint" id="ipnote">The commands below update as you type.</span></div>
+        <ol start="3"><li>On Windows, press <b>Win + X</b> and open <b>Terminal</b> (or PowerShell). Paste each line and press Enter:</li></ol>
+        <div class="cmd"><span id="c1"></span><button data-copy="c1">Copy</button></div>
+        <div class="cmd" style="margin-top:8px"><span id="c2"></span><button data-copy="c2">Copy</button></div>
+        <p class="hint">The first line downloads Urax App to the PC. The second sends it to the PS4 with GoldHEN's FTP
+          (port 2121) into <b>/data/pkg</b>.</p>
+      </div>` },
   { img: 'guide/g-home.jpg', ch: 3, title: 'Open GoldHEN again',
     draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
     text: `<p>Back on the PS4: press <b>&uarr; Up</b> on the home screen and open <b>GoldHEN</b>.</p>` },
@@ -213,16 +236,26 @@ function show(i) {
   [...$('chapters').children].forEach((b, k) => { b.className = k === s.ch ? 'on' : k < s.ch ? 'done' : ''; });
   $('title').textContent = s.title;
   if (s.panel) {
-    $('shot').innerHTML = `<div class="panel">${s.text}</div>`;
+    $('shot').classList.add('tall');
+    $('shot').innerHTML = `<div class="panel" style="position:static">${s.text}</div>`;
     $('text').innerHTML = '';
     const saved = sessionStorage.getItem('ps4ip');
     if (saved) $('ip').value = saved;
     $('ip').addEventListener('input', () => { sessionStorage.setItem('ps4ip', $('ip').value.trim()); cmds(); });
     cmds();
+    const pick = way => {
+      try { localStorage.setItem('way', way); } catch (e) {}
+      document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.way === way));
+      document.querySelectorAll('.way').forEach(w => w.hidden = w.dataset.way !== way);
+    };
+    document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => pick(b.dataset.way));
+    let way = 'phone'; try { way = localStorage.getItem('way') || (/Android/i.test(navigator.userAgent) ? 'phone' : 'pc'); } catch (e) {}
+    pick(way);
     document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
       navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
     });
   } else {
+    $('shot').classList.remove('tall');
     $('shot').innerHTML = `<img src="${s.img}" alt="${s.title}">` +
       `<svg viewBox="0 0 1280 720" aria-hidden="true"><defs><marker id="head" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">` +
       `<path d="M0,0 L8,4 L0,8 z" fill="#ffd34d"/></marker></defs>${s.draw || ''}</svg>`;
@@ -235,7 +268,7 @@ function show(i) {
 }
 chapters.forEach((name, c) => {
   const b = document.createElement('button');
-  b.innerHTML = `<b>Chapter ${c + 1}</b><span>${name}</span>`;
+  b.innerHTML = `<b data-n="${c + 1}">Chapter ${c + 1}</b><span>${name}</span>`;
   b.setAttribute('aria-label', `Chapter ${c + 1}: ${name}`);
   b.onclick = () => show(steps.findIndex(t => t.ch === c));
   $('chapters').appendChild(b);
