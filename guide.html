@@ -51,6 +51,16 @@
   .btn.ghost { background: rgba(255,255,255,.08); color: #e2e2e2; }
   .btn:disabled { opacity: .35; cursor: default; }
   .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .chapters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .chapters button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.03); color: var(--dim); cursor: pointer; font: inherit; }
+  .chapters button b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .chapters button span { display: block; font-size: 15px; color: #d6dbe3; margin-top: 2px; }
+  .chapters button.on { border-color: var(--blue); background: rgba(47,124,246,.12); }
+  .chapters button.on b { color: #8fb8ff; }
+  .chapters button.done span::after { content: "  \2713"; color: #6fcf97; }
+  @media (max-width: 720px) { .chapters { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+    .chapters button { padding: 8px 6px; } .chapters button span { display: none; } }
   .dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
   .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
     background: rgba(255,255,255,.2); }
@@ -93,6 +103,7 @@
   </section>
 
   <section class="viewer" id="viewer" hidden aria-live="polite">
+    <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
     <div class="bar"><i id="bar"></i></div>
     <div class="count"><span id="count"></span><span class="hint">Use &larr; &rarr; keys or swipe</span></div>
     <div class="shot" id="shot"></div>
@@ -107,7 +118,7 @@
 </main>
 
 <script>
-const PKG = 'https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/UraxOS-App.pkg';
+const PKG = 'https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/Urax-App.pkg';
 // Drawings are in a 1280x720 frame over each screenshot.
 const ring = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`;
 const circle = (cx, cy, r) => `<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>`;
@@ -116,38 +127,38 @@ const tag = (x, y, t) => `<g class="tag"><rect x="${x}" y="${y}" width="${t.leng
 const arrow = (x1, y1, x2, y2) => `<path class="arrow" d="M${x1},${y1} L${x2},${y2}"/>`;
 
 const steps = [
-  { img: 'guide/1-goldhen.jpg', title: 'Make sure GoldHEN is running',
+  { img: 'guide/1-goldhen.jpg', ch: 0, title: 'Make sure GoldHEN is running',
     draw: ring(470, 228, 340, 60) + tag(470, 300, 'GoldHEN is running'),
     text: `<p>Start GoldHEN the way you always do on this PS4. When it is ready you see
       <b>"GoldHEN is Already Loaded"</b>, as in the picture.</p>
       <p class="hint">New to GoldHEN? Read its official page first:
       <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">github.com/GoldHEN/GoldHEN</a>.
       This guide does not cover starting it.</p>` },
-  { img: 'guide/g-home.jpg', title: 'Open GoldHEN',
+  { img: 'guide/g-home.jpg', ch: 0, title: 'Open GoldHEN',
     draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
     text: `<p>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</p>` },
-  { img: 'guide/g-menu.jpg', title: 'Choose Servers Settings',
+  { img: 'guide/g-menu.jpg', ch: 0, title: 'Choose Servers Settings',
     draw: ring(191, 335, 899, 60),
     text: `<p>Open <b>Servers Settings</b>.</p>` },
-  { img: 'guide/g-servers.jpg', title: 'Turn on FTP and PayLoader',
+  { img: 'guide/g-servers.jpg', ch: 0, title: 'Turn on FTP and PayLoader',
     draw: ring(191, 112, 899, 101) + ring(191, 213, 899, 76) + tag(1100, 140, 'On') + tag(1100, 228, 'On'),
     text: `<ol><li>Make sure <b>Enable FTP Server</b> has a check mark (port <b>2121</b>). Urax App is sent to the PS4 through it.</li>
       <li>Make sure <b>Enable PayLoader Server</b> has a check mark (port <b>9090</b>).</li>
       <li>No check mark? Select the line and press <b>&#x2715;</b>.</li></ol>` },
-  { img: 'guide/2-settings.jpg', title: 'Open Settings',
+  { img: 'guide/2-settings.jpg', ch: 1, title: 'Open Settings',
     draw: circle(1049, 487, 70) + tag(985, 560, 'Settings'),
     text: `<p>Press <b>&uarr; Up</b> on the home screen, move right to the toolbox icon, then press <b>&#x2715;</b>.</p>` },
-  { img: 'guide/3-system.jpg', title: 'Choose System',
+  { img: 'guide/3-system.jpg', ch: 1, title: 'Choose System',
     draw: ring(190, 492, 900, 60),
     text: `<p>Scroll down and open <b>System</b>.</p>` },
-  { img: 'guide/4-sysinfo.jpg', title: 'Choose System Information',
+  { img: 'guide/4-sysinfo.jpg', ch: 1, title: 'Choose System Information',
     draw: ring(190, 110, 900, 60),
     text: `<p>Open <b>System Information</b> (the first item).</p>` },
-  { img: 'guide/5-ip.jpg', title: 'Write down the IP address',
+  { img: 'guide/5-ip.jpg', ch: 1, title: 'Write down the IP address',
     draw: ring(440, 290, 420, 44) + arrow(1000, 250, 870, 300) + tag(1000, 200, 'Your PS4 IP'),
     text: `<p>Write down the number next to <b>IP Address</b> (it looks like <b>192.168.1.20</b>).
       You need it in the next step. It can change after a restart, so check it again next time.</p>` },
-  { panel: true, title: 'Send Urax App to the PS4 (on your PC)',
+  { panel: true, ch: 2, title: 'Send Urax App to the PS4 (on your PC)',
     text: `<ol>
       <li>The PC and the PS4 must be on the <b>same Wi-Fi or router</b>.</li>
       <li>Type the PS4 IP here:</li></ol>
@@ -158,32 +169,44 @@ const steps = [
       <div class="cmd" style="margin-top:8px"><span id="c2"></span><button data-copy="c2">Copy</button></div>
       <p class="hint">The first line downloads Urax App to the PC. The second sends it to the PS4 with GoldHEN's FTP
         (port 2121) into <b>/data/pkg</b>. Any FTP app works too: host = the PS4 IP, port 2121, folder /data/pkg.</p>` },
-  { img: 'guide/g-home.jpg', title: 'Install it from GoldHEN',
+  { img: 'guide/g-home.jpg', ch: 3, title: 'Open GoldHEN again',
     draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
-    text: `<ol><li>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</li>
-      <li>Choose <b>Package Installer</b>, then <b>Urax-App</b> / <b>UraxOS-App.pkg</b>, and press <b>&#x2715;</b>.</li>
+    text: `<p>Back on the PS4: press <b>&uarr; Up</b> on the home screen and open <b>GoldHEN</b>.</p>` },
+  { img: 'guide/g-menu-top.jpg', ch: 3, title: 'Choose Debug Settings',
+    draw: ring(191, 112, 899, 59),
+    text: `<p>Open <b>Debug Settings</b> (the first item).</p>` },
+  { img: 'guide/g-debug.jpg', ch: 3, title: 'Choose Package Installer',
+    draw: ring(191, 112, 899, 59) + ring(255, 182, 835, 50) + tag(780, 240, 'Files from /data/pkg'),
+    text: `<p>Open <b>Package Installer</b>. It lists the files in <b>/data/pkg</b>, where you sent Urax App.</p>` },
+  { img: 'guide/g-pkgs.jpg', ch: 3, title: 'Install Urax-App.pkg',
+    draw: ring(193, 336, 895, 57) + tag(1100, 343, 'This one'),
+    text: `<ol><li>Select <b>Urax-App.pkg</b> and press <b>&#x2715;</b>, then confirm the install.</li>
+      <li>Your list may have other files; pick only <b>Urax-App.pkg</b>.</li>
       <li>When it finishes, <b>Urax App</b> is on the home screen.</li></ol>` },
-  { img: 'guide/8-app.jpg', title: 'Open Urax App and download UraxOS',
+  { img: 'guide/8-app.jpg', ch: 4, title: 'Open Urax App and download UraxOS',
     draw: ring(350, 330, 336, 56),
     text: `<p>Open <b>Urax App</b> and choose <b>Download Latest Software &amp; UraxOS</b>. The app does the rest:
       you can stop and resume, and the PS4 may go to rest mode in between. When it is done, choose <b>Launch</b>.
       The screen can stay black for 1&ndash;2 minutes while UraxOS starts.</p>` },
 ];
 
+const chapters = ['Prepare the PS4', 'Find the PS4 IP', 'Send Urax App', 'Install Urax App', 'Download UraxOS'];
 const $ = id => document.getElementById(id);
 let cur = 0;
 function cmds() {
   const ip = ($('ip') && $('ip').value.trim()) || 'PS4-IP';
   const ok = /^\d{1,3}(\.\d{1,3}){3}$/.test(ip);
   if ($('ipnote')) $('ipnote').textContent = ok || ip === 'PS4-IP' ? 'The commands below update as you type.' : 'That does not look like an IP address yet.';
-  $('c1').textContent = `curl.exe -L -o UraxOS-App.pkg ${PKG}`;
-  $('c2').textContent = `curl.exe --ftp-create-dirs -T UraxOS-App.pkg ftp://${ip}:2121/data/pkg/`;
+  $('c1').textContent = `curl.exe -L -o Urax-App.pkg ${PKG}`;
+  $('c2').textContent = `curl.exe --ftp-create-dirs -T Urax-App.pkg ftp://${ip}:2121/data/pkg/`;
 }
 function show(i) {
   cur = Math.max(0, Math.min(steps.length - 1, i));
   const s = steps[cur];
   $('bar').style.width = ((cur + 1) / steps.length * 100) + '%';
-  $('count').textContent = `Step ${cur + 1} of ${steps.length}`;
+  const inCh = steps.filter(t => t.ch === s.ch), pos = inCh.indexOf(s) + 1;
+  $('count').textContent = `Chapter ${s.ch + 1} of ${chapters.length}: ${chapters[s.ch]}  \u00b7  Step ${pos} of ${inCh.length}`;
+  [...$('chapters').children].forEach((b, k) => { b.className = k === s.ch ? 'on' : k < s.ch ? 'done' : ''; });
   $('title').textContent = s.title;
   if (s.panel) {
     $('shot').innerHTML = `<div class="panel">${s.text}</div>`;
@@ -203,9 +226,16 @@ function show(i) {
   }
   $('prev').disabled = cur === 0;
   $('next').textContent = cur === steps.length - 1 ? 'Done' : 'Next';
-  [...$('dots').children].forEach((d, k) => { d.className = k === cur ? 'on' : k < cur ? 'done' : ''; });
+  [...$('dots').children].forEach((d, k) => { d.hidden = steps[k].ch !== s.ch; d.className = k === cur ? 'on' : k < cur ? 'done' : ''; });
   if (steps[cur + 1] && steps[cur + 1].img) new Image().src = steps[cur + 1].img;   // load the next picture early
 }
+chapters.forEach((name, c) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<b>Chapter ${c + 1}</b><span>${name}</span>`;
+  b.setAttribute('aria-label', `Chapter ${c + 1}: ${name}`);
+  b.onclick = () => show(steps.findIndex(t => t.ch === c));
+  $('chapters').appendChild(b);
+});
 steps.forEach((s, k) => {
   const d = document.createElement('button');
   d.setAttribute('aria-label', `Step ${k + 1}: ${s.title}`);
