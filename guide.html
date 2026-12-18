@@ -123,6 +123,17 @@ const steps = [
       <p class="hint">New to GoldHEN? Read its official page first:
       <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">github.com/GoldHEN/GoldHEN</a>.
       This guide does not cover starting it.</p>` },
+  { img: 'guide/g-home.jpg', title: 'Open GoldHEN',
+    draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
+    text: `<p>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</p>` },
+  { img: 'guide/g-menu.jpg', title: 'Choose Servers Settings',
+    draw: ring(191, 335, 899, 60),
+    text: `<p>Open <b>Servers Settings</b>.</p>` },
+  { img: 'guide/g-servers.jpg', title: 'Turn on FTP and PayLoader',
+    draw: ring(191, 112, 899, 101) + ring(191, 213, 899, 76) + tag(1100, 140, 'On') + tag(1100, 228, 'On'),
+    text: `<ol><li>Make sure <b>Enable FTP Server</b> has a check mark (port <b>2121</b>). Urax App is sent to the PS4 through it.</li>
+      <li>Make sure <b>Enable PayLoader Server</b> has a check mark (port <b>9090</b>).</li>
+      <li>No check mark? Select the line and press <b>&#x2715;</b>.</li></ol>` },
   { img: 'guide/2-settings.jpg', title: 'Open Settings',
     draw: circle(1049, 487, 70) + tag(985, 560, 'Settings'),
     text: `<p>Press <b>&uarr; Up</b> on the home screen, move right to the toolbox icon, then press <b>&#x2715;</b>.</p>` },
@@ -147,8 +158,8 @@ const steps = [
       <div class="cmd" style="margin-top:8px"><span id="c2"></span><button data-copy="c2">Copy</button></div>
       <p class="hint">The first line downloads Urax App to the PC. The second sends it to the PS4 with GoldHEN's FTP
         (port 2121) into <b>/data/pkg</b>. Any FTP app works too: host = the PS4 IP, port 2121, folder /data/pkg.</p>` },
-  { img: 'guide/2-settings.jpg', title: 'Install it from GoldHEN',
-    draw: circle(113, 487, 64) + tag(60, 560, 'GoldHEN'),
+  { img: 'guide/g-home.jpg', title: 'Install it from GoldHEN',
+    draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
     text: `<ol><li>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</li>
       <li>Choose <b>Package Installer</b>, then <b>Urax-App</b> / <b>UraxOS-App.pkg</b>, and press <b>&#x2715;</b>.</li>
       <li>When it finishes, <b>Urax App</b> is on the home screen.</li></ol>` },
