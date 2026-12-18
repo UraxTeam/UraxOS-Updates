@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How To Download UraxOS</title>
+<style>
+  :root { --grey: #b9b9b9; --dim: #7d8694; --blue: #2f7cf6; --warn: #ffc65c; --line: rgba(120,170,255,.18); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: var(--grey);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: #8fb8ff; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1100px; margin: 0 auto; padding: 22px 20px 6px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 600; color: #e2e2e2; }
+  header a { font-size: 15px; text-decoration: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 40px; }
+
+  /* Before you start */
+  .warn { border: 1px solid rgba(255,198,92,.45); background: rgba(255,198,92,.06); border-radius: 12px;
+    padding: 20px 24px; margin: 10px 0 26px; }
+  .warn h2 { margin: 0 0 12px; font-size: 19px; color: var(--warn); }
+  .warn ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
+  .warn b { color: #fff; }
+  .warn label { display: flex; gap: 10px; align-items: center; margin-top: 16px; color: #e2e2e2; cursor: pointer; }
+  .warn input { width: 20px; height: 20px; accent-color: var(--blue); }
+
+  /* Step viewer */
+  .viewer[hidden] { display: none; }
+  .bar { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--blue); transition: width .25s; }
+  .count { display: flex; justify-content: space-between; margin: 14px 0 8px; font-size: 14px; color: var(--dim); }
+  .shot { position: relative; border-radius: 12px; overflow: hidden; background: #050b18; border: 1px solid var(--line);
+    aspect-ratio: 16 / 9; }
+  .shot img, .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shot .panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+    gap: 14px; padding: 6% 7%; }
+  .ring { fill: none; stroke: #ffd34d; stroke-width: 6; animation: pulse 1.6s ease-in-out infinite; }
+  .tag rect { fill: #ffd34d; }
+  .tag text { fill: #111; font: 600 26px "Segoe UI", sans-serif; }
+  .arrow { stroke: #ffd34d; stroke-width: 6; fill: none; marker-end: url(#head); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+  h2.title { margin: 18px 0 6px; font-size: 24px; color: #fff; font-weight: 600; }
+  .text { line-height: 1.6; font-size: 17px; max-width: 820px; }
+  .text ol { padding-left: 22px; margin: 8px 0; display: grid; gap: 6px; }
+  .text b { color: #fff; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .btn { padding: 12px 26px; border-radius: 8px; border: 0; background: var(--blue); color: #fff; font-size: 16px;
+    font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: rgba(255,255,255,.08); color: #e2e2e2; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+  .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: rgba(255,255,255,.2); }
+  .dots button.on { background: var(--blue); transform: scale(1.25); }
+  .dots button.done { background: rgba(47,124,246,.5); }
+
+  /* Commands on the PC step */
+  .ipline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ipline input { font: 18px Consolas, monospace; padding: 10px 12px; width: 210px; border-radius: 8px;
+    border: 1px solid var(--line); background: #0b1324; color: #fff; }
+  .cmd { position: relative; background: #0b1324; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 90px 12px 14px; font: 14px/1.5 Consolas, monospace; color: #dfe7f5; word-break: break-all; }
+  .cmd button { position: absolute; right: 8px; top: 8px; padding: 6px 12px; border-radius: 6px; border: 0;
+    background: rgba(255,255,255,.12); color: #fff; cursor: pointer; font-size: 13px; }
+  .hint { font-size: 14px; color: var(--dim); }
+  @media (max-width: 480px) { .dots button { width: 9px; height: 9px; } .btn { padding: 12px 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>How To Download UraxOS</h1>
+  <a href="./">&larr; Back</a>
+</header>
+<main>
+  <section class="warn" aria-labelledby="warn-h">
+    <h2 id="warn-h">Before you start</h2>
+    <ul>
+      <li><b>Never update the PS4 system software.</b> UraxOS works on 5.05 to 14.02 only. Turn off automatic
+        updates (Settings &gt; System &gt; Automatic Downloads) and do not accept an update prompt.
+        An update cannot be undone.</li>
+      <li><b>GoldHEN must already be running</b> on this PS4. UraxOS does not install or start it for you.</li>
+      <li><b>Stay off PlayStation Network</b> while GoldHEN runs: PSN accounts can be banned for homebrew.
+        Online play and the PlayStation Store are what you give up.</li>
+      <li><b>Free space:</b> about 4.3 GB is downloaded, and you need <b>32 GB free</b> on the PS4.</li>
+      <li><b>Back up your game saves</b> (Settings &gt; Application Saved Data Management) before trying anything new.</li>
+      <li>UraxOS does not change the PS4 firmware. To go back to the PS4 system, turn the PS4 off and on again.</li>
+      <li>You use homebrew at your own risk.</li>
+    </ul>
+    <label><input type="checkbox" id="agree"> I read this and want to continue</label>
+  </section>
+
+  <section class="viewer" id="viewer" hidden aria-live="polite">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="count"></span><span class="hint">Use &larr; &rarr; keys or swipe</span></div>
+    <div class="shot" id="shot"></div>
+    <h2 class="title" id="title"></h2>
+    <div class="text" id="text"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev">Back</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn" id="next">Next</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const PKG = 'https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/UraxOS-App.pkg';
+// Drawings are in a 1280x720 frame over each screenshot.
+const ring = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`;
+const circle = (cx, cy, r) => `<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>`;
+const tag = (x, y, t) => `<g class="tag"><rect x="${x}" y="${y}" width="${t.length * 15 + 28}" height="44" rx="8"/>` +
+  `<text x="${x + 14}" y="${y + 31}">${t}</text></g>`;
+const arrow = (x1, y1, x2, y2) => `<path class="arrow" d="M${x1},${y1} L${x2},${y2}"/>`;
+
+const steps = [
+  { img: 'guide/1-goldhen.jpg', title: 'Make sure GoldHEN is running',
+    draw: ring(470, 228, 340, 60) + tag(470, 300, 'GoldHEN is running'),
+    text: `<p>Start GoldHEN the way you always do on this PS4. When it is ready you see
+      <b>"GoldHEN is Already Loaded"</b>, as in the picture.</p>
+      <p class="hint">New to GoldHEN? Read its official page first:
+      <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">github.com/GoldHEN/GoldHEN</a>.
+      This guide does not cover starting it.</p>` },
+  { img: 'guide/2-settings.jpg', title: 'Open Settings',
+    draw: circle(1049, 487, 70) + tag(985, 560, 'Settings'),
+    text: `<p>Press <b>&uarr; Up</b> on the home screen, move right to the toolbox icon, then press <b>&#x2715;</b>.</p>` },
+  { img: 'guide/3-system.jpg', title: 'Choose System',
+    draw: ring(190, 492, 900, 60),
+    text: `<p>Scroll down and open <b>System</b>.</p>` },
+  { img: 'guide/4-sysinfo.jpg', title: 'Choose System Information',
+    draw: ring(190, 110, 900, 60),
+    text: `<p>Open <b>System Information</b> (the first item).</p>` },
+  { img: 'guide/5-ip.jpg', title: 'Write down the IP address',
+    draw: ring(440, 290, 420, 44) + arrow(1000, 250, 870, 300) + tag(1000, 200, 'Your PS4 IP'),
+    text: `<p>Write down the number next to <b>IP Address</b> (it looks like <b>192.168.1.20</b>).
+      You need it in the next step. It can change after a restart, so check it again next time.</p>` },
+  { panel: true, title: 'Send Urax App to the PS4 (on your PC)',
+    text: `<ol>
+      <li>The PC and the PS4 must be on the <b>same Wi-Fi or router</b>.</li>
+      <li>Type the PS4 IP here:</li></ol>
+      <div class="ipline"><input id="ip" inputmode="decimal" placeholder="192.168.1.20" aria-label="PS4 IP address">
+        <span class="hint" id="ipnote">The commands below update as you type.</span></div>
+      <ol start="3"><li>On Windows, press <b>Win + X</b> and open <b>Terminal</b> (or PowerShell). Paste each line and press Enter:</li></ol>
+      <div class="cmd"><span id="c1"></span><button data-copy="c1">Copy</button></div>
+      <div class="cmd" style="margin-top:8px"><span id="c2"></span><button data-copy="c2">Copy</button></div>
+      <p class="hint">The first line downloads Urax App to the PC. The second sends it to the PS4 with GoldHEN's FTP
+        (port 2121) into <b>/data/pkg</b>. Any FTP app works too: host = the PS4 IP, port 2121, folder /data/pkg.</p>` },
+  { img: 'guide/2-settings.jpg', title: 'Install it from GoldHEN',
+    draw: circle(113, 487, 64) + tag(60, 560, 'GoldHEN'),
+    text: `<ol><li>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</li>
+      <li>Choose <b>Package Installer</b>, then <b>Urax-App</b> / <b>UraxOS-App.pkg</b>, and press <b>&#x2715;</b>.</li>
+      <li>When it finishes, <b>Urax App</b> is on the home screen.</li></ol>` },
+  { img: 'guide/8-app.jpg', title: 'Open Urax App and download UraxOS',
+    draw: ring(350, 330, 336, 56),
+    text: `<p>Open <b>Urax App</b> and choose <b>Download Latest Software &amp; UraxOS</b>. The app does the rest:
+      you can stop and resume, and the PS4 may go to rest mode in between. When it is done, choose <b>Launch</b>.
+      The screen can stay black for 1&ndash;2 minutes while UraxOS starts.</p>` },
+];
+
+const $ = id => document.getElementById(id);
+let cur = 0;
+function cmds() {
+  const ip = ($('ip') && $('ip').value.trim()) || 'PS4-IP';
+  const ok = /^\d{1,3}(\.\d{1,3}){3}$/.test(ip);
+  if ($('ipnote')) $('ipnote').textContent = ok || ip === 'PS4-IP' ? 'The commands below update as you type.' : 'That does not look like an IP address yet.';
+  $('c1').textContent = `curl.exe -L -o UraxOS-App.pkg ${PKG}`;
+  $('c2').textContent = `curl.exe --ftp-create-dirs -T UraxOS-App.pkg ftp://${ip}:2121/data/pkg/`;
+}
+function show(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  const s = steps[cur];
+  $('bar').style.width = ((cur + 1) / steps.length * 100) + '%';
+  $('count').textContent = `Step ${cur + 1} of ${steps.length}`;
+  $('title').textContent = s.title;
+  if (s.panel) {
+    $('shot').innerHTML = `<div class="panel">${s.text}</div>`;
+    $('text').innerHTML = '';
+    const saved = sessionStorage.getItem('ps4ip');
+    if (saved) $('ip').value = saved;
+    $('ip').addEventListener('input', () => { sessionStorage.setItem('ps4ip', $('ip').value.trim()); cmds(); });
+    cmds();
+    document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+      navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
+    });
+  } else {
+    $('shot').innerHTML = `<img src="${s.img}" alt="${s.title}">` +
+      `<svg viewBox="0 0 1280 720" aria-hidden="true"><defs><marker id="head" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">` +
+      `<path d="M0,0 L8,4 L0,8 z" fill="#ffd34d"/></marker></defs>${s.draw || ''}</svg>`;
+    $('text').innerHTML = s.text;
+  }
+  $('prev').disabled = cur === 0;
+  $('next').textContent = cur === steps.length - 1 ? 'Done' : 'Next';
+  [...$('dots').children].forEach((d, k) => { d.className = k === cur ? 'on' : k < cur ? 'done' : ''; });
+  if (steps[cur + 1] && steps[cur + 1].img) new Image().src = steps[cur + 1].img;   // load the next picture early
+}
+steps.forEach((s, k) => {
+  const d = document.createElement('button');
+  d.setAttribute('aria-label', `Step ${k + 1}: ${s.title}`);
+  d.onclick = () => show(k);
+  $('dots').appendChild(d);
+});
+$('prev').onclick = () => show(cur - 1);
+$('next').onclick = () => cur === steps.length - 1 ? location.href = './' : show(cur + 1);
+document.addEventListener('keydown', e => {
+  if ($('viewer').hidden || e.target.id === 'ip') return;
+  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') show(cur - 1);
+});
+let x0 = null;
+$('shot').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+$('shot').addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  x0 = null;
+});
+$('agree').addEventListener('change', e => {
+  $('viewer').hidden = !e.target.checked;
+  if (e.target.checked) { show(cur); $('viewer').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+</script>
+</body>
+</html>

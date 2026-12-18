@@ -20,6 +20,7 @@
   @media (prefers-reduced-motion: reduce) { h1 { animation: none; color: #d0d0d0; } }
   .btn { display: inline-block; padding: 14px 34px; border-radius: 8px; background: var(--blue);
     color: #fff; text-decoration: none; font-size: 18px; font-weight: 600; }
+  .btn.ghost { background: transparent; border: 1px solid var(--blue); color: #e2e2e2; margin-top: -24px; }
   .btn:hover, .btn:focus-visible { filter: brightness(1.15); outline: 2px solid #fff; outline-offset: 3px; }
   ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 560px; text-align: left; }
   li { display: flex; gap: 14px; align-items: baseline; line-height: 1.5; }
@@ -32,10 +33,11 @@
 <main>
   <h1>UraxOS for PS4</h1>
   <a class="btn" href="https://github.com/UraxTeam/UraxOS-Updates/releases/download/ps4-latest/UraxOS-App.pkg">Download Urax App (.pkg)</a>
+  <a class="btn ghost" href="guide.html">How To Download UraxOS</a>
   <ol>
-    <li><b>1</b><span>Copy <code>UraxOS-App.pkg</code> to a USB drive and plug it into the PS4.</span></li>
-    <li><b>2</b><span>Start GoldHEN, then install it from GoldHEN &gt; Package Installer.</span></li>
-    <li><b>3</b><span>Open <b>Urax App</b> on the home screen and choose Download. The app does the rest.</span></li>
+    <li><b>1</b><span>Find the PS4 IP: Settings &gt; System &gt; System Information.</span></li>
+    <li><b>2</b><span>Send <code>UraxOS-App.pkg</code> to the PS4 with GoldHEN's FTP (port 2121) into <code>/data/pkg</code>.</span></li>
+    <li><b>3</b><span>Install it from GoldHEN &gt; Package Installer, open <b>Urax App</b> and choose Download.</span></li>
   </ol>
   <small>Needs a PS4, Slim or Pro on system software 5.05 to 14.02 with GoldHEN, and 32 GB free.
     14.04 and newer do not work: do not update the PS4.
