@@ -127,13 +127,17 @@ const tag = (x, y, t) => `<g class="tag"><rect x="${x}" y="${y}" width="${t.leng
 const arrow = (x1, y1, x2, y2) => `<path class="arrow" d="M${x1},${y1} L${x2},${y2}"/>`;
 
 const steps = [
+  { img: 'guide/g-browser.jpg', ch: 0, title: 'Open Internet Browser',
+    draw: ring(186, 135, 230, 275) + tag(186, 425, 'Internet Browser'),
+    text: `<p>On the PS4 home screen, select the <b>Internet Browser</b> tile (WWW) and press <b>&#x2715;</b>.</p>
+      <p>For GoldHEN information, open its official project page:
+      <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">github.com/GoldHEN/GoldHEN</a>.</p>
+      <p class="hint">GoldHEN must be running before you continue. If it is already running, skip to the next step.</p>` },
   { img: 'guide/1-goldhen.jpg', ch: 0, title: 'Make sure GoldHEN is running',
     draw: ring(470, 228, 340, 60) + tag(470, 300, 'GoldHEN is running'),
     text: `<p>Start GoldHEN the way you always do on this PS4. When it is ready you see
       <b>"GoldHEN is Already Loaded"</b>, as in the picture.</p>
-      <p class="hint">New to GoldHEN? Read its official page first:
-      <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">github.com/GoldHEN/GoldHEN</a>.
-      This guide does not cover starting it.</p>` },
+      <p class="hint">Return to the PS4 home screen before continuing.</p>` },
   { img: 'guide/g-home.jpg', ch: 0, title: 'Open GoldHEN',
     draw: circle(112, 487, 64) + tag(60, 560, 'GoldHEN'),
     text: `<p>Press <b>&uarr; Up</b> on the home screen and open the <b>GoldHEN</b> icon (far left).</p>` },
